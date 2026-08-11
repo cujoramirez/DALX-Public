@@ -11,14 +11,24 @@ import SwiftUI
 struct LayerRow: View {
 
     let title: String
+    let isVisible: Bool
+    let onToggle: () -> Void
 
-    @State private var isVisible = true
+    init(
+        title: String,
+        isVisible: Bool = true,
+        onToggle: @escaping () -> Void = {}
+    ) {
+        self.title = title
+        self.isVisible = isVisible
+        self.onToggle = onToggle
+    }
 
     var body: some View {
 
         Button {
 
-            isVisible.toggle()
+            onToggle()
 
         } label: {
 
