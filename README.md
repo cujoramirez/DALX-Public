@@ -133,6 +133,27 @@ This is a standalone extract from a five-person Apple Developer Academy @ BINUS 
 
 The demo supplies quality flags and landmarks directly. It cannot establish segmentation accuracy, estimate model performance or verify clinical reliability. Missing age tags can pass the admission checks. Pixel spacing can refer to the detector plane. Catalog limits are software guardrails.
 
-Gading Aditya Perdana led machine learning on DALX. The original project team also included Teo Apriyandi, Haikal Izzanour, Rosamond Patricia Selamat Lie and Carolyn Santana. The public extract has its own history.
+## SwiftUI viewer example
+
+The [viewer example](examples/Viewer) combines four original team contributions on a blank canvas. Drag in any direction to draw a rectangle. Hide the area label or the entire region. The starting rectangle spans 180 × 100 synthetic pixels, so its area is 18,000 px². The example has no image loader or model dependency.
+
+On macOS with the SwiftUI SDK, run these commands from the repository root.
+
+```sh
+swiftc examples/Viewer/*.swift -o /tmp/dalx-viewer
+/tmp/dalx-viewer
+```
+
+## Contributors
+
+| Team member | Work included in this repository |
+|---|---|
+| [Gading Aditya Perdana](https://github.com/cujoramirez) | ML lead, [measurement engine](engine/src/dalx_engine/measure), synthetic demo and viewer integration |
+| [Carolyn Santana](https://github.com/olynsn15) | [SwiftUI layer visibility row](examples/Viewer/LayerRow.swift) |
+| [Haikal Izzanour](https://github.com/HaikalIZ) | [Parent-controlled visibility and toggle callback](examples/Viewer/LayerRow.swift) |
+| [Teo Apriyandi](https://github.com/TeoApr) | [Region bounds and area calculation](examples/Viewer/ROIRectangle.swift) |
+| [Rosamond Patricia Selamat Lie](https://github.com/rosamondlie) | [Checkbox style for overlay controls](examples/Viewer/CheckboxToggleStyle.swift) |
+
+The maintainer imported these Swift components from the Academy project with original author credits. The standalone demo connects them to synthetic geometry. The full app remains separate.
 
 [MIT license](LICENSE) · Dependencies retain their own licenses.

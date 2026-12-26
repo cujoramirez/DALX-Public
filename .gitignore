@@ -19,3 +19,5 @@ data/
 weights/
 runs/
 docs/
+
+!examples/Viewer/*.swift
