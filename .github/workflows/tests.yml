@@ -6,12 +6,21 @@ jobs:
   tests:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
         with:
           persist-credentials: false
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: '3.12'
       - run: python -m pip install -r requirements.txt
       - run: python -m pytest -q
       - run: python demo.py
+      - run: python macOS/generate_cases.py && git diff --exit-code macOS/DALX/Examples.json
+  viewer:
+    runs-on: macos-26
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - run: xcodebuild -project macOS/DALX.xcodeproj -scheme DALX -configuration Release -destination 'platform=macOS,arch=arm64' -derivedDataPath "$RUNNER_TEMP/DALX" build
+      - run: bash macOS/test.sh

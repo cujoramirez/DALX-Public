@@ -1,0 +1,169 @@
+{
+  "archiveVersion": "1",
+  "classes": {},
+  "objectVersion": "77",
+  "objects": {
+    "000000000000000000000003": {
+      "isa": "PBXFileSystemSynchronizedRootGroup",
+      "path": "DALX",
+      "sourceTree": "<group>"
+    },
+    "000000000000000000000004": {
+      "isa": "PBXFileReference",
+      "explicitFileType": "wrapper.application",
+      "path": "DALX.app",
+      "sourceTree": "BUILT_PRODUCTS_DIR"
+    },
+    "000000000000000000000005": {
+      "isa": "PBXGroup",
+      "children": [
+        "000000000000000000000004"
+      ],
+      "name": "Products",
+      "sourceTree": "<group>"
+    },
+    "000000000000000000000006": {
+      "isa": "PBXGroup",
+      "children": [
+        "000000000000000000000003",
+        "000000000000000000000005"
+      ],
+      "sourceTree": "<group>"
+    },
+    "000000000000000000000007": {
+      "isa": "PBXSourcesBuildPhase",
+      "buildActionMask": "2147483647",
+      "files": [],
+      "runOnlyForDeploymentPostprocessing": "0"
+    },
+    "000000000000000000000008": {
+      "isa": "PBXFrameworksBuildPhase",
+      "buildActionMask": "2147483647",
+      "files": [],
+      "runOnlyForDeploymentPostprocessing": "0"
+    },
+    "000000000000000000000009": {
+      "isa": "PBXResourcesBuildPhase",
+      "buildActionMask": "2147483647",
+      "files": [],
+      "runOnlyForDeploymentPostprocessing": "0"
+    },
+    "00000000000000000000000B": {
+      "isa": "XCBuildConfiguration",
+      "buildSettings": {
+        "SDKROOT": "macosx",
+        "MACOSX_DEPLOYMENT_TARGET": "14.0",
+        "SWIFT_VERSION": "5.0",
+        "SWIFT_OPTIMIZATION_LEVEL": "-Onone",
+        "SWIFT_DEFAULT_ACTOR_ISOLATION": "MainActor",
+        "SWIFT_APPROACHABLE_CONCURRENCY": "YES",
+        "CLANG_ENABLE_MODULES": "YES",
+        "ENABLE_USER_SCRIPT_SANDBOXING": "YES"
+      },
+      "name": "Debug"
+    },
+    "00000000000000000000000C": {
+      "isa": "XCBuildConfiguration",
+      "buildSettings": {
+        "SDKROOT": "macosx",
+        "MACOSX_DEPLOYMENT_TARGET": "14.0",
+        "SWIFT_VERSION": "5.0",
+        "SWIFT_OPTIMIZATION_LEVEL": "-O",
+        "SWIFT_DEFAULT_ACTOR_ISOLATION": "MainActor",
+        "SWIFT_APPROACHABLE_CONCURRENCY": "YES",
+        "CLANG_ENABLE_MODULES": "YES",
+        "ENABLE_USER_SCRIPT_SANDBOXING": "YES"
+      },
+      "name": "Release"
+    },
+    "00000000000000000000000A": {
+      "isa": "XCConfigurationList",
+      "buildConfigurations": [
+        "00000000000000000000000B",
+        "00000000000000000000000C"
+      ],
+      "defaultConfigurationIsVisible": "0",
+      "defaultConfigurationName": "Release"
+    },
+    "00000000000000000000000E": {
+      "isa": "XCBuildConfiguration",
+      "buildSettings": {
+        "PRODUCT_NAME": "DALX",
+        "PRODUCT_BUNDLE_IDENTIFIER": "io.github.cujoramirez.DALXDemo",
+        "CODE_SIGN_IDENTITY": "-",
+        "CODE_SIGN_STYLE": "Manual",
+        "ENABLE_APP_SANDBOX": "YES",
+        "ENABLE_USER_SELECTED_FILES": "readwrite",
+        "GENERATE_INFOPLIST_FILE": "YES",
+        "CURRENT_PROJECT_VERSION": "2",
+        "MARKETING_VERSION": "0.2.0",
+        "ENABLE_HARDENED_RUNTIME": "YES"
+      },
+      "name": "Debug"
+    },
+    "00000000000000000000000F": {
+      "isa": "XCBuildConfiguration",
+      "buildSettings": {
+        "PRODUCT_NAME": "DALX",
+        "PRODUCT_BUNDLE_IDENTIFIER": "io.github.cujoramirez.DALXDemo",
+        "CODE_SIGN_IDENTITY": "-",
+        "CODE_SIGN_STYLE": "Manual",
+        "ENABLE_APP_SANDBOX": "YES",
+        "ENABLE_USER_SELECTED_FILES": "readwrite",
+        "GENERATE_INFOPLIST_FILE": "YES",
+        "CURRENT_PROJECT_VERSION": "2",
+        "MARKETING_VERSION": "0.2.0",
+        "ENABLE_HARDENED_RUNTIME": "YES"
+      },
+      "name": "Release"
+    },
+    "00000000000000000000000D": {
+      "isa": "XCConfigurationList",
+      "buildConfigurations": [
+        "00000000000000000000000E",
+        "00000000000000000000000F"
+      ],
+      "defaultConfigurationIsVisible": "0",
+      "defaultConfigurationName": "Release"
+    },
+    "000000000000000000000002": {
+      "isa": "PBXNativeTarget",
+      "buildConfigurationList": "00000000000000000000000D",
+      "buildPhases": [
+        "000000000000000000000007",
+        "000000000000000000000008",
+        "000000000000000000000009"
+      ],
+      "buildRules": [],
+      "dependencies": [],
+      "fileSystemSynchronizedGroups": [
+        "000000000000000000000003"
+      ],
+      "name": "DALX",
+      "productName": "DALX",
+      "productReference": "000000000000000000000004",
+      "productType": "com.apple.product-type.application"
+    },
+    "000000000000000000000001": {
+      "isa": "PBXProject",
+      "attributes": {
+        "BuildIndependentTargetsInParallel": "YES"
+      },
+      "buildConfigurationList": "00000000000000000000000A",
+      "developmentRegion": "en",
+      "knownRegions": [
+        "en",
+        "Base"
+      ],
+      "mainGroup": "000000000000000000000006",
+      "productRefGroup": "000000000000000000000005",
+      "preferredProjectObjectVersion": "77",
+      "projectDirPath": "",
+      "projectRoot": "",
+      "targets": [
+        "000000000000000000000002"
+      ]
+    }
+  },
+  "rootObject": "000000000000000000000001"
+}

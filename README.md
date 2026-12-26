@@ -1,12 +1,59 @@
-# DALX · Measurement engine
+# DALX · Chest X-ray measurement research
 
-What happens when a chest radiograph has no pixel spacing? DALX withholds the two widths in millimetres. It can still divide one pixel width by the other. If the inner rib margin is missing, it withholds the ratio too.
+**When should a measurement stay blank?** If a scan lacks pixel spacing, DALX can still divide two widths measured in pixels. If the inner rib margin is missing, the ratio has no denominator. The viewer shows a reason in place of a number.
 
-This research release shows how DALX makes those decisions for 12 geometric measurements. Run six synthetic cases in Python and read the results in Swift. The demo uses ellipses and landmarks generated in memory. It needs no image files, model downloads or network access after installation.
+[Open the macOS project](macOS/DALX.xcodeproj) · [Watch the walkthrough](https://github.com/cujoramirez/DALX-Public/releases/download/v0.2.0/DALX-Walkthrough.mp4) · [Run the Python demo](#try-it) · [Meet the team](#contributors)
 
-> **Research use only.** DALX has no clinical validation. Do not use it for diagnosis or patient care. Keep all examples and issue reports synthetic.
+![The SwiftUI viewer displays synthetic ellipses, a 360-pixel line, a rectangular selection and a list of available and withheld measurements.](macOS/Preview/Viewer.png)
 
-[Run the demo](#try-it) · [Explore the 12 measurements](#measurement-catalog) · [Read the Swift client](examples/ReadMeasurements.swift) · [See the tests](engine/tests)
+> **Research use only.** This software has no clinical validation. Do not use it for diagnosis or patient care. Use synthetic examples in issues and pull requests.
+
+## Why synthetic contours?
+
+A contour is an outline. The team’s original prototype used models to trace structures on chest X-rays. For this public demo, we draw three ellipses from equations and supply a few landmarks as numbers. No outline here was traced from a patient image.
+
+**Open code and access to medical images have different rules.** The [PhysioNet license for VinDr-CXR](https://physionet.org/content/vindr-cxr/view-license/1.0.0/) restricts sharing access to the dataset. Removing patient names does not grant permission to redistribute scans. The MIT license in this repository covers the code. Researchers who need the radiographs can [request their own access through PhysioNet](https://physionet.org/content/vindr-cxr/1.0.0/).
+
+We also leave out study-level outputs, patient-derived contours, real image overlays and model weights. That makes it possible to run the examples offline without credentials. **The geometry is deliberately simple** so that you can check the arithmetic by hand. All six cases use the same drawing. Each varies the information available to the measurement engine, such as scale, projection or a quality flag.
+
+The examples test geometry, missing inputs and how the interface communicates uncertainty. They cannot tell you how accurately a model would segment a real radiograph.
+
+## Run the macOS viewer
+
+Use a Mac with Xcode 26 or newer. The deployment target is macOS 14. The viewer needs no Python installation, server, dataset or model download.
+
+```sh
+git clone https://github.com/cujoramirez/DALX-Public.git
+cd DALX-Public
+open macOS/DALX.xcodeproj
+```
+
+Select **DALX → My Mac** and press **⌘R**. The first case opens automatically.
+
+1. Select the ruler in the toolbar and drag across the central ellipse. Its widest span is 360 source pixels. The dashed rectangle measures an area in square pixels.
+2. Choose **02 No spacing**. The heart width is withheld in millimetres, but the ratio remains 0.4. Choose **03 Missing ribs** and the ratio disappears too.
+3. Toggle the contour outlines, change zoom or select a split layout. Click a pane to focus it. The blue border identifies which pane the sidebar and export button follow.
+4. Use the share button to preview or save a two-page PDF. It contains all 12 results and the synthetic contours. Manual marks are temporary and stay out of the report.
+
+![A split view comparing the baseline with missing pixel spacing. The blue border marks the active pane.](macOS/Preview/Comparison.png)
+
+### What runs where
+
+```mermaid
+flowchart TD
+    A["Python demo · six synthetic cases"] --> B["Geometry and precondition checks"]
+    B --> C["Examples.json · 12 records per case"]
+    C --> D["Swift results decoder"]
+    E["Generated grayscale grid and ellipses"] --> F["In-memory DICOM dataset"]
+    F --> G["Swift DICOM parser and renderer"]
+    D --> H["SwiftUI viewer"]
+    G --> H
+    H --> I["PDF preview and export"]
+```
+
+The app renders a synthetic DICOM pixel buffer in memory. It reads precomputed measurement records from [Examples.json](macOS/DALX/Examples.json). You can inspect [how the cases are built](macOS/DALX/DemoCases.swift) and [how the app selects them](macOS/DALX/Viewer/ViewModels/ViewerViewModel.swift). Manual measurements and overlay switches change the display. They do not rerun segmentation or recompute the saved results.
+
+Run `bash macOS/test.sh` from the repository root on macOS to check all six cases, contour visibility and PDF exports. After installing the Python dependencies below, run `python macOS/generate_cases.py` to regenerate the records and `git diff --exit-code macOS/DALX/Examples.json` to check for drift.
 
 ## How DALX decides whether to report a ratio
 
@@ -129,9 +176,9 @@ The [DICOM reader](engine/src/dalx_engine/ingest) has a separate test path. [Fix
 
 ## Scope and limits
 
-This is a standalone extract from a five-person Apple Developer Academy @ BINUS project. The full macOS prototype includes learned models and a SwiftUI interface. This release includes the deterministic Python measurement and ingestion code, frozen contract definitions, synthetic tests and a standalone Swift example. It contains no trained models or study data.
+We built the original DALX prototype as a five-person team at Apple Developer Academy @ BINUS. The public edition includes the viewer, DICOM processing, measurement logic and synthetic tests. The model pipeline, local inference server and external file import are outside this edition.
 
-The demo supplies quality flags and landmarks directly. It cannot establish segmentation accuracy, estimate model performance or verify clinical reliability. Missing age tags can pass the admission checks. Pixel spacing can refer to the detector plane. Catalog limits are software guardrails.
+Missing age tags can pass the research admission checks. Pixel spacing can refer to the detector plane. Catalog limits are software guardrails.
 
 ## SwiftUI viewer example
 
@@ -146,14 +193,14 @@ swiftc examples/Viewer/*.swift -o /tmp/dalx-viewer
 
 ## Contributors
 
-| Team member | Work included in this repository |
-|---|---|
-| [Gading Aditya Perdana](https://github.com/cujoramirez) | ML lead, [measurement engine](engine/src/dalx_engine/measure), synthetic demo and viewer integration |
-| [Carolyn Santana](https://github.com/olynsn15) | [SwiftUI layer visibility row](examples/Viewer/LayerRow.swift) |
-| [Haikal Izzanour](https://github.com/HaikalIZ) | [Parent-controlled visibility and toggle callback](examples/Viewer/LayerRow.swift) |
-| [Teo Apriyandi](https://github.com/TeoApr) | [Region bounds and area calculation](examples/Viewer/ROIRectangle.swift) |
-| [Rosamond Patricia Selamat Lie](https://github.com/rosamondlie) | [Checkbox style for overlay controls](examples/Viewer/CheckboxToggleStyle.swift) |
+The original app was a team effort. These links point to examples of each person’s work in this edition. Several files have multiple authors.
 
-The maintainer imported these Swift components from the Academy project with original author credits. The standalone demo connects them to synthetic geometry. The full app remains separate.
+| Team member | Selected contributions |
+|---|---|
+| [Gading Aditya Perdana](https://github.com/cujoramirez) | ML lead, [measurement engine](engine/src/dalx_engine/measure), [synthetic cases](macOS/DALX/DemoCases.swift) and public integration |
+| [Carolyn Santana](https://github.com/olynsn15) | [DICOM parsing](macOS/DALX/Viewer/Services/DICOMParser.swift), [image sidebar](macOS/DALX/Viewer/Views/ImageSidebarView.swift) and [PDF export](macOS/DALX/Viewer/Services/PDFExportService.swift) |
+| [Haikal Izzanour](https://github.com/HaikalIZ) | [Findings parsing](macOS/DALX/Viewer/Services/FindingsParserService.swift), [layer state](macOS/DALX/Viewer/Services/LayerManager.swift) and visibility controls |
+| [Teo Apriyandi](https://github.com/TeoApr) | [Canvas interactions](macOS/DALX/Viewer/Views/ImageCanvasView.swift), [region geometry](macOS/DALX/Viewer/Models/ROIRectangle.swift), trackpad gestures and split views |
+| [Rosamond Patricia Selamat Lie](https://github.com/rosamondlie) | [Segmentation overlays](macOS/DALX/Viewer/Views/SegmentationOverlayView.swift), [checkbox controls](macOS/DALX/Viewer/Views/Components/CheckboxToggleStyle.swift) and viewer integration |
 
 [MIT license](LICENSE) · Dependencies retain their own licenses.

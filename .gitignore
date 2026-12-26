@@ -21,3 +21,14 @@ runs/
 docs/
 
 !examples/Viewer/*.swift
+
+# macOS synthetic viewer
+!/macOS/DALX/**/*.swift
+!/macOS/DALX/Examples.json
+!/macOS/DALX.xcodeproj/project.pbxproj
+!/macOS/test.sh
+!/macOS/Tests/Smoke.swift
+!/macOS/Preview/Viewer.png
+!/macOS/Preview/Comparison.png
+xcuserdata/
+DerivedData/

@@ -1,0 +1,518 @@
+{
+  "baseline": [
+    {
+      "name": "cardiothoracic_ratio",
+      "status": "ok",
+      "unit": "ratio",
+      "value": 0.4,
+      "reason_code": "OK"
+    },
+    {
+      "name": "cardiac_width",
+      "status": "ok",
+      "unit": "mm",
+      "value": 108.0,
+      "reason_code": "OK"
+    },
+    {
+      "name": "thoracic_width_inner_rib",
+      "status": "ok",
+      "unit": "mm",
+      "value": 270.0,
+      "reason_code": "OK"
+    },
+    {
+      "name": "mediastinal_width",
+      "status": "ok",
+      "unit": "mm",
+      "value": 96.8349,
+      "reason_code": "OK"
+    },
+    {
+      "name": "cp_angle_right",
+      "status": "ok",
+      "unit": "deg",
+      "value": 97.1584,
+      "reason_code": "OK"
+    },
+    {
+      "name": "cp_angle_left",
+      "status": "ok",
+      "unit": "deg",
+      "value": 95.11,
+      "reason_code": "OK"
+    },
+    {
+      "name": "lung_area_ratio_lr",
+      "status": "ok",
+      "unit": "ratio",
+      "value": 0.8901,
+      "reason_code": "OK"
+    },
+    {
+      "name": "tracheal_deviation",
+      "status": "ok",
+      "unit": "mm",
+      "value": 1.5,
+      "reason_code": "OK"
+    },
+    {
+      "name": "diaphragm_dome_height_right",
+      "status": "invalid",
+      "unit": "mm",
+      "value": null,
+      "reason_code": "MEASURE_OUT_OF_PHYSIO_RANGE"
+    },
+    {
+      "name": "diaphragm_dome_height_left",
+      "status": "invalid",
+      "unit": "mm",
+      "value": null,
+      "reason_code": "MEASURE_OUT_OF_PHYSIO_RANGE"
+    },
+    {
+      "name": "hemithorax_area_right",
+      "status": "ok",
+      "unit": "mm2",
+      "value": 46747.1187,
+      "reason_code": "OK"
+    },
+    {
+      "name": "hemithorax_area_left",
+      "status": "ok",
+      "unit": "mm2",
+      "value": 41609.4523,
+      "reason_code": "OK"
+    }
+  ],
+  "no-spacing": [
+    {
+      "name": "cardiothoracic_ratio",
+      "status": "ok",
+      "unit": "ratio",
+      "value": 0.4,
+      "reason_code": "OK"
+    },
+    {
+      "name": "cardiac_width",
+      "status": "invalid",
+      "unit": "mm",
+      "value": null,
+      "reason_code": "PRECON_SCALE_NOT_ABSOLUTE"
+    },
+    {
+      "name": "thoracic_width_inner_rib",
+      "status": "invalid",
+      "unit": "mm",
+      "value": null,
+      "reason_code": "PRECON_SCALE_NOT_ABSOLUTE"
+    },
+    {
+      "name": "mediastinal_width",
+      "status": "invalid",
+      "unit": "mm",
+      "value": null,
+      "reason_code": "PRECON_SCALE_NOT_ABSOLUTE"
+    },
+    {
+      "name": "cp_angle_right",
+      "status": "ok",
+      "unit": "deg",
+      "value": 97.1584,
+      "reason_code": "OK"
+    },
+    {
+      "name": "cp_angle_left",
+      "status": "ok",
+      "unit": "deg",
+      "value": 95.11,
+      "reason_code": "OK"
+    },
+    {
+      "name": "lung_area_ratio_lr",
+      "status": "ok",
+      "unit": "ratio",
+      "value": 0.8901,
+      "reason_code": "OK"
+    },
+    {
+      "name": "tracheal_deviation",
+      "status": "invalid",
+      "unit": "mm",
+      "value": null,
+      "reason_code": "PRECON_SCALE_NOT_ABSOLUTE"
+    },
+    {
+      "name": "diaphragm_dome_height_right",
+      "status": "invalid",
+      "unit": "mm",
+      "value": null,
+      "reason_code": "PRECON_SCALE_NOT_ABSOLUTE"
+    },
+    {
+      "name": "diaphragm_dome_height_left",
+      "status": "invalid",
+      "unit": "mm",
+      "value": null,
+      "reason_code": "PRECON_SCALE_NOT_ABSOLUTE"
+    },
+    {
+      "name": "hemithorax_area_right",
+      "status": "invalid",
+      "unit": "mm2",
+      "value": null,
+      "reason_code": "PRECON_SCALE_NOT_ABSOLUTE"
+    },
+    {
+      "name": "hemithorax_area_left",
+      "status": "invalid",
+      "unit": "mm2",
+      "value": null,
+      "reason_code": "PRECON_SCALE_NOT_ABSOLUTE"
+    }
+  ],
+  "no-ribs": [
+    {
+      "name": "cardiothoracic_ratio",
+      "status": "unavailable",
+      "unit": "ratio",
+      "value": null,
+      "reason_code": "SEG_STRUCTURE_NOT_FOUND"
+    },
+    {
+      "name": "cardiac_width",
+      "status": "ok",
+      "unit": "mm",
+      "value": 108.0,
+      "reason_code": "OK"
+    },
+    {
+      "name": "thoracic_width_inner_rib",
+      "status": "unavailable",
+      "unit": "mm",
+      "value": null,
+      "reason_code": "SEG_STRUCTURE_NOT_FOUND"
+    },
+    {
+      "name": "mediastinal_width",
+      "status": "ok",
+      "unit": "mm",
+      "value": 96.8349,
+      "reason_code": "OK"
+    },
+    {
+      "name": "cp_angle_right",
+      "status": "ok",
+      "unit": "deg",
+      "value": 97.1584,
+      "reason_code": "OK"
+    },
+    {
+      "name": "cp_angle_left",
+      "status": "ok",
+      "unit": "deg",
+      "value": 95.11,
+      "reason_code": "OK"
+    },
+    {
+      "name": "lung_area_ratio_lr",
+      "status": "ok",
+      "unit": "ratio",
+      "value": 0.8901,
+      "reason_code": "OK"
+    },
+    {
+      "name": "tracheal_deviation",
+      "status": "ok",
+      "unit": "mm",
+      "value": 1.5,
+      "reason_code": "OK"
+    },
+    {
+      "name": "diaphragm_dome_height_right",
+      "status": "invalid",
+      "unit": "mm",
+      "value": null,
+      "reason_code": "MEASURE_OUT_OF_PHYSIO_RANGE"
+    },
+    {
+      "name": "diaphragm_dome_height_left",
+      "status": "invalid",
+      "unit": "mm",
+      "value": null,
+      "reason_code": "MEASURE_OUT_OF_PHYSIO_RANGE"
+    },
+    {
+      "name": "hemithorax_area_right",
+      "status": "ok",
+      "unit": "mm2",
+      "value": 46747.1187,
+      "reason_code": "OK"
+    },
+    {
+      "name": "hemithorax_area_left",
+      "status": "ok",
+      "unit": "mm2",
+      "value": 41609.4523,
+      "reason_code": "OK"
+    }
+  ],
+  "ap": [
+    {
+      "name": "cardiothoracic_ratio",
+      "status": "invalid",
+      "unit": "ratio",
+      "value": null,
+      "reason_code": "PRECON_VIEW_NOT_PA"
+    },
+    {
+      "name": "cardiac_width",
+      "status": "ok",
+      "unit": "mm",
+      "value": 108.0,
+      "reason_code": "OK"
+    },
+    {
+      "name": "thoracic_width_inner_rib",
+      "status": "ok",
+      "unit": "mm",
+      "value": 270.0,
+      "reason_code": "OK"
+    },
+    {
+      "name": "mediastinal_width",
+      "status": "invalid",
+      "unit": "mm",
+      "value": null,
+      "reason_code": "PRECON_VIEW_NOT_PA"
+    },
+    {
+      "name": "cp_angle_right",
+      "status": "ok",
+      "unit": "deg",
+      "value": 97.1584,
+      "reason_code": "OK"
+    },
+    {
+      "name": "cp_angle_left",
+      "status": "ok",
+      "unit": "deg",
+      "value": 95.11,
+      "reason_code": "OK"
+    },
+    {
+      "name": "lung_area_ratio_lr",
+      "status": "invalid",
+      "unit": "ratio",
+      "value": null,
+      "reason_code": "PRECON_VIEW_NOT_PA"
+    },
+    {
+      "name": "tracheal_deviation",
+      "status": "invalid",
+      "unit": "mm",
+      "value": null,
+      "reason_code": "PRECON_VIEW_NOT_PA"
+    },
+    {
+      "name": "diaphragm_dome_height_right",
+      "status": "invalid",
+      "unit": "mm",
+      "value": null,
+      "reason_code": "MEASURE_OUT_OF_PHYSIO_RANGE"
+    },
+    {
+      "name": "diaphragm_dome_height_left",
+      "status": "invalid",
+      "unit": "mm",
+      "value": null,
+      "reason_code": "MEASURE_OUT_OF_PHYSIO_RANGE"
+    },
+    {
+      "name": "hemithorax_area_right",
+      "status": "ok",
+      "unit": "mm2",
+      "value": 46747.1187,
+      "reason_code": "OK"
+    },
+    {
+      "name": "hemithorax_area_left",
+      "status": "ok",
+      "unit": "mm2",
+      "value": 41609.4523,
+      "reason_code": "OK"
+    }
+  ],
+  "rotation": [
+    {
+      "name": "cardiothoracic_ratio",
+      "status": "invalid",
+      "unit": "ratio",
+      "value": null,
+      "reason_code": "PRECON_ROTATION_EXCEEDS_LIMIT"
+    },
+    {
+      "name": "cardiac_width",
+      "status": "ok",
+      "unit": "mm",
+      "value": 108.0,
+      "reason_code": "OK"
+    },
+    {
+      "name": "thoracic_width_inner_rib",
+      "status": "ok",
+      "unit": "mm",
+      "value": 270.0,
+      "reason_code": "OK"
+    },
+    {
+      "name": "mediastinal_width",
+      "status": "invalid",
+      "unit": "mm",
+      "value": null,
+      "reason_code": "PRECON_ROTATION_EXCEEDS_LIMIT"
+    },
+    {
+      "name": "cp_angle_right",
+      "status": "ok",
+      "unit": "deg",
+      "value": 97.1584,
+      "reason_code": "OK"
+    },
+    {
+      "name": "cp_angle_left",
+      "status": "ok",
+      "unit": "deg",
+      "value": 95.11,
+      "reason_code": "OK"
+    },
+    {
+      "name": "lung_area_ratio_lr",
+      "status": "invalid",
+      "unit": "ratio",
+      "value": null,
+      "reason_code": "PRECON_ROTATION_EXCEEDS_LIMIT"
+    },
+    {
+      "name": "tracheal_deviation",
+      "status": "invalid",
+      "unit": "mm",
+      "value": null,
+      "reason_code": "PRECON_ROTATION_EXCEEDS_LIMIT"
+    },
+    {
+      "name": "diaphragm_dome_height_right",
+      "status": "invalid",
+      "unit": "mm",
+      "value": null,
+      "reason_code": "MEASURE_OUT_OF_PHYSIO_RANGE"
+    },
+    {
+      "name": "diaphragm_dome_height_left",
+      "status": "invalid",
+      "unit": "mm",
+      "value": null,
+      "reason_code": "MEASURE_OUT_OF_PHYSIO_RANGE"
+    },
+    {
+      "name": "hemithorax_area_right",
+      "status": "ok",
+      "unit": "mm2",
+      "value": 46747.1187,
+      "reason_code": "OK"
+    },
+    {
+      "name": "hemithorax_area_left",
+      "status": "ok",
+      "unit": "mm2",
+      "value": 41609.4523,
+      "reason_code": "OK"
+    }
+  ],
+  "abstain": [
+    {
+      "name": "cardiothoracic_ratio",
+      "status": "unavailable",
+      "unit": "ratio",
+      "value": null,
+      "reason_code": "PRECON_RUN_ABSTAINED"
+    },
+    {
+      "name": "cardiac_width",
+      "status": "unavailable",
+      "unit": "mm",
+      "value": null,
+      "reason_code": "PRECON_RUN_ABSTAINED"
+    },
+    {
+      "name": "thoracic_width_inner_rib",
+      "status": "unavailable",
+      "unit": "mm",
+      "value": null,
+      "reason_code": "PRECON_RUN_ABSTAINED"
+    },
+    {
+      "name": "mediastinal_width",
+      "status": "unavailable",
+      "unit": "mm",
+      "value": null,
+      "reason_code": "PRECON_RUN_ABSTAINED"
+    },
+    {
+      "name": "cp_angle_right",
+      "status": "unavailable",
+      "unit": "deg",
+      "value": null,
+      "reason_code": "PRECON_RUN_ABSTAINED"
+    },
+    {
+      "name": "cp_angle_left",
+      "status": "unavailable",
+      "unit": "deg",
+      "value": null,
+      "reason_code": "PRECON_RUN_ABSTAINED"
+    },
+    {
+      "name": "lung_area_ratio_lr",
+      "status": "unavailable",
+      "unit": "ratio",
+      "value": null,
+      "reason_code": "PRECON_RUN_ABSTAINED"
+    },
+    {
+      "name": "tracheal_deviation",
+      "status": "unavailable",
+      "unit": "mm",
+      "value": null,
+      "reason_code": "PRECON_RUN_ABSTAINED"
+    },
+    {
+      "name": "diaphragm_dome_height_right",
+      "status": "unavailable",
+      "unit": "mm",
+      "value": null,
+      "reason_code": "PRECON_RUN_ABSTAINED"
+    },
+    {
+      "name": "diaphragm_dome_height_left",
+      "status": "unavailable",
+      "unit": "mm",
+      "value": null,
+      "reason_code": "PRECON_RUN_ABSTAINED"
+    },
+    {
+      "name": "hemithorax_area_right",
+      "status": "unavailable",
+      "unit": "mm2",
+      "value": null,
+      "reason_code": "PRECON_RUN_ABSTAINED"
+    },
+    {
+      "name": "hemithorax_area_left",
+      "status": "unavailable",
+      "unit": "mm2",
+      "value": null,
+      "reason_code": "PRECON_RUN_ABSTAINED"
+    }
+  ]
+}
