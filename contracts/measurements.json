@@ -1,0 +1,167 @@
+{
+  "version": "1.0.0",
+  "_note": "Physiological ranges are v1 guardrails against degenerate geometry, not clinical reference ranges.",
+  "precondition_precedence": [
+    "PRECON_RUN_ABSTAINED",
+    "STAGE_CRASHED",
+    "STAGE_TIMEOUT",
+    "SEG_CONTOUR_DEGENERATE",
+    "SEG_STRUCTURE_NOT_FOUND",
+    "PRECON_ANATOMY_MISSING",
+    "PRECON_VIEW_UNDETERMINED",
+    "PRECON_VIEW_NOT_PA",
+    "PRECON_SCALE_NOT_ABSOLUTE",
+    "PRECON_ROTATION_EXCEEDS_LIMIT",
+    "PRECON_INSPIRATION_INADEQUATE",
+    "PRECON_INPUT_MEASUREMENT_INVALID",
+    "MEASURE_DEGENERATE_GEOMETRY",
+    "MEASURE_OUT_OF_PHYSIO_RANGE"
+  ],
+  "intermediates": {
+    "heart_contour": {"source": "hybridgnet", "derives_from": []},
+    "lung_contour_left": {"source": "hybridgnet", "derives_from": []},
+    "lung_contour_right": {"source": "hybridgnet", "derives_from": []},
+    "inner_rib_margin": {"source": "cxas", "derives_from": []},
+    "trachea_axis": {"source": "cxas", "derives_from": []},
+    "spine_midline": {"source": "cxas", "derives_from": []},
+    "cardiac_width_px": {"source": "derived", "derives_from": ["heart_contour"]},
+    "thoracic_width_inner_rib_px": {"source": "derived", "derives_from": ["inner_rib_margin"]},
+    "mediastinum_band": {"source": "derived", "derives_from": ["lung_contour_left", "lung_contour_right"]},
+    "diaphragm_dome_left": {"source": "derived", "derives_from": ["lung_contour_left"]},
+    "diaphragm_dome_right": {"source": "derived", "derives_from": ["lung_contour_right"]}
+  },
+  "measurements": [
+    {
+      "name": "cardiothoracic_ratio",
+      "unit": "ratio",
+      "requires_scale": "any",
+      "requires_view": ["PA"],
+      "requires_intermediates": ["cardiac_width_px", "thoracic_width_inner_rib_px"],
+      "requires_qc_clear": ["QC_ROTATION_EXCESSIVE", "QC_INSPIRATION_INADEQUATE"],
+      "depends_on": ["cardiac_width", "thoracic_width_inner_rib"],
+      "physio_range": {"min": 0.25, "max": 0.85},
+      "annotation_kind": "hline"
+    },
+    {
+      "name": "cardiac_width",
+      "unit": "mm",
+      "requires_scale": "absolute",
+      "requires_view": ["PA", "AP"],
+      "requires_intermediates": ["cardiac_width_px"],
+      "requires_qc_clear": [],
+      "depends_on": [],
+      "physio_range": {"min": 60.0, "max": 250.0},
+      "annotation_kind": "hline"
+    },
+    {
+      "name": "thoracic_width_inner_rib",
+      "unit": "mm",
+      "requires_scale": "absolute",
+      "requires_view": ["PA", "AP"],
+      "requires_intermediates": ["thoracic_width_inner_rib_px"],
+      "requires_qc_clear": [],
+      "depends_on": [],
+      "physio_range": {"min": 150.0, "max": 450.0},
+      "annotation_kind": "hline"
+    },
+    {
+      "name": "mediastinal_width",
+      "unit": "mm",
+      "requires_scale": "absolute",
+      "requires_view": ["PA"],
+      "requires_intermediates": ["mediastinum_band"],
+      "requires_qc_clear": ["QC_ROTATION_EXCESSIVE"],
+      "depends_on": [],
+      "physio_range": {"min": 20.0, "max": 150.0},
+      "annotation_kind": "hline"
+    },
+    {
+      "name": "cp_angle_right",
+      "unit": "deg",
+      "requires_scale": "any",
+      "requires_view": ["PA", "AP"],
+      "requires_intermediates": ["lung_contour_right"],
+      "requires_qc_clear": [],
+      "depends_on": [],
+      "physio_range": {"min": 5.0, "max": 120.0},
+      "annotation_kind": "angle"
+    },
+    {
+      "name": "cp_angle_left",
+      "unit": "deg",
+      "requires_scale": "any",
+      "requires_view": ["PA", "AP"],
+      "requires_intermediates": ["lung_contour_left"],
+      "requires_qc_clear": [],
+      "depends_on": [],
+      "physio_range": {"min": 5.0, "max": 120.0},
+      "annotation_kind": "angle"
+    },
+    {
+      "name": "lung_area_ratio_lr",
+      "unit": "ratio",
+      "requires_scale": "any",
+      "requires_view": ["PA"],
+      "requires_intermediates": ["lung_contour_left", "lung_contour_right"],
+      "requires_qc_clear": ["QC_ROTATION_EXCESSIVE"],
+      "depends_on": [],
+      "physio_range": {"min": 0.4, "max": 2.5},
+      "annotation_kind": null
+    },
+    {
+      "name": "tracheal_deviation",
+      "unit": "mm",
+      "requires_scale": "absolute",
+      "requires_view": ["PA"],
+      "requires_intermediates": ["trachea_axis", "spine_midline"],
+      "requires_qc_clear": ["QC_ROTATION_EXCESSIVE"],
+      "depends_on": [],
+      "physio_range": {"min": -60.0, "max": 60.0},
+      "annotation_kind": "polyline"
+    },
+    {
+      "name": "diaphragm_dome_height_right",
+      "unit": "mm",
+      "requires_scale": "absolute",
+      "requires_view": ["PA", "AP"],
+      "requires_intermediates": ["diaphragm_dome_right", "lung_contour_right"],
+      "requires_qc_clear": ["QC_INSPIRATION_INADEQUATE"],
+      "depends_on": [],
+      "physio_range": {"min": 0.0, "max": 80.0},
+      "annotation_kind": "polyline"
+    },
+    {
+      "name": "diaphragm_dome_height_left",
+      "unit": "mm",
+      "requires_scale": "absolute",
+      "requires_view": ["PA", "AP"],
+      "requires_intermediates": ["diaphragm_dome_left", "lung_contour_left"],
+      "requires_qc_clear": ["QC_INSPIRATION_INADEQUATE"],
+      "depends_on": [],
+      "physio_range": {"min": 0.0, "max": 80.0},
+      "annotation_kind": "polyline"
+    },
+    {
+      "name": "hemithorax_area_right",
+      "unit": "mm2",
+      "requires_scale": "absolute",
+      "requires_view": ["PA", "AP"],
+      "requires_intermediates": ["lung_contour_right"],
+      "requires_qc_clear": [],
+      "depends_on": [],
+      "physio_range": {"min": 5000.0, "max": 60000.0},
+      "annotation_kind": null
+    },
+    {
+      "name": "hemithorax_area_left",
+      "unit": "mm2",
+      "requires_scale": "absolute",
+      "requires_view": ["PA", "AP"],
+      "requires_intermediates": ["lung_contour_left"],
+      "requires_qc_clear": [],
+      "depends_on": [],
+      "physio_range": {"min": 5000.0, "max": 60000.0},
+      "annotation_kind": null
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+# Allow only source, documentation and the public measurement contracts.
+*
+!*/
+!*.py
+!examples/ReadMeasurements.swift
+!contracts/measurements.json
+!contracts/reason_codes.json
+!contracts/qc-required.json
+!/.github/workflows/tests.yml
+!/.gitignore
+!/LICENSE
+!/README.md
+!/pytest.ini
+!/requirements.txt
+.venv/
+__pycache__/
+.pytest_cache/
+data/
+weights/
+runs/
+docs/

@@ -1,0 +1,7 @@
+numpy==2.5.5
+pydantic==2.14.4
+pydicom==3.0.2
+pyjpegls==1.5.1
+pylibjpeg==2.1.0
+pylibjpeg-openjpeg==2.6.0
+pytest==9.2.0

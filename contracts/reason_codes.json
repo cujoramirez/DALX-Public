@@ -1,0 +1,53 @@
+{
+  "version": "1.0.0",
+  "_note": "scope decides where a code may legally appear: run codes go in the top-level abstain or report blocks, measurement codes in a measurement record's reason_code, qc_flag codes in qc.flags[].code. implies_status is non-null only for scope 'measurement', so no code can imply two different statuses.",
+  "codes": {
+    "OK": {"scope": "measurement", "implies_status": "ok", "layer": "ok", "display_en": "Computed.", "operator_action": "none"},
+
+    "ADMISSION_DECODE_FAILURE": {"scope": "run", "implies_status": null, "layer": "admission", "display_en": "Pixel data is present but could not be decoded.", "operator_action": "none"},
+    "ADMISSION_MISSING_PIXEL_DATA": {"scope": "run", "implies_status": null, "layer": "admission", "display_en": "The file contains no pixel data.", "operator_action": "none"},
+    "ADMISSION_MULTIFRAME_UNSUPPORTED": {"scope": "run", "implies_status": null, "layer": "admission", "display_en": "Multi-frame instances are not supported.", "operator_action": "none"},
+    "ADMISSION_NOT_CXR": {"scope": "run", "implies_status": null, "layer": "admission", "display_en": "This is not a chest radiograph.", "operator_action": "none"},
+    "ADMISSION_NOT_DICOM": {"scope": "run", "implies_status": null, "layer": "admission", "display_en": "This file is not a DICOM object.", "operator_action": "none"},
+    "ADMISSION_PEDIATRIC": {"scope": "run", "implies_status": null, "layer": "admission", "display_en": "Patient age is below the supported range.", "operator_action": "none"},
+    "ADMISSION_VIEW_LATERAL": {"scope": "run", "implies_status": null, "layer": "admission", "display_en": "Lateral projection is out of scope.", "operator_action": "reacquire"},
+
+    "INGEST_BIT_DEPTH_UNEXPECTED": {"scope": "qc_flag", "implies_status": null, "layer": "ingest", "display_en": "Stored bit depth does not match the allocated container.", "operator_action": "none"},
+    "INGEST_LUT_AMBIGUOUS": {"scope": "qc_flag", "implies_status": null, "layer": "ingest", "display_en": "Both a VOI LUT sequence and window values are present; the LUT sequence was used.", "operator_action": "none"},
+    "INGEST_TRANSFER_SYNTAX_UNSUPPORTED": {"scope": "qc_flag", "implies_status": null, "layer": "ingest", "display_en": "Transfer syntax is not supported by the installed decoders.", "operator_action": "none"},
+
+    "CALIB_NO_PIXEL_SPACING": {"scope": "qc_flag", "implies_status": null, "layer": "calibration", "display_en": "No pixel spacing in the file; only ratios and angles can be reported.", "operator_action": "none"},
+    "CALIB_SPACING_ANISOTROPIC": {"scope": "qc_flag", "implies_status": null, "layer": "calibration", "display_en": "Row and column spacing differ beyond tolerance.", "operator_action": "none"},
+
+    "DETECT_LOW_CONFIDENCE_PRESENT": {"scope": "qc_flag", "implies_status": null, "layer": "detect", "display_en": "One or more regions were surfaced below the calibrated reporting threshold and are marked exploratory.", "operator_action": "none"},
+
+    "SEG_CONTOUR_DEGENERATE": {"scope": "measurement", "implies_status": "unavailable", "layer": "segmentation", "display_en": "The contour for this structure is self-intersecting or has zero area.", "operator_action": "none"},
+    "SEG_DISAGREEMENT": {"scope": "qc_flag", "implies_status": null, "layer": "segmentation", "display_en": "The two segmentation models disagree beyond the agreement threshold.", "operator_action": "none"},
+    "SEG_OUT_OF_BOUNDS": {"scope": "qc_flag", "implies_status": null, "layer": "segmentation", "display_en": "A contour extends beyond the image bounds.", "operator_action": "none"},
+    "SEG_STRUCTURE_NOT_FOUND": {"scope": "measurement", "implies_status": "unavailable", "layer": "segmentation", "display_en": "A structure this measurement needs was not found.", "operator_action": "none"},
+
+    "QC_EXPOSURE_OUT_OF_RANGE": {"scope": "qc_flag", "implies_status": null, "layer": "qc", "display_en": "Image exposure falls outside the expected band.", "operator_action": "reacquire"},
+    "QC_INSPIRATION_INADEQUATE": {"scope": "qc_flag", "implies_status": null, "layer": "qc", "display_en": "Inspiration depth is shallow.", "operator_action": "reacquire"},
+    "QC_ROTATION_EXCESSIVE": {"scope": "qc_flag", "implies_status": null, "layer": "qc", "display_en": "The patient is rotated beyond the acceptable limit.", "operator_action": "reacquire"},
+    "QC_TILT_EXCESSIVE": {"scope": "qc_flag", "implies_status": null, "layer": "qc", "display_en": "The patient is tilted beyond the acceptable limit.", "operator_action": "reacquire"},
+
+    "PRECON_ANATOMY_MISSING": {"scope": "measurement", "implies_status": "unavailable", "layer": "precondition", "display_en": "Not reported: required anatomy was not segmented.", "operator_action": "none"},
+    "PRECON_INPUT_MEASUREMENT_INVALID": {"scope": "measurement", "implies_status": "invalid", "layer": "precondition", "display_en": "Not reported: an input this measurement depends on is not valid.", "operator_action": "none"},
+    "PRECON_INSPIRATION_INADEQUATE": {"scope": "measurement", "implies_status": "invalid", "layer": "precondition", "display_en": "Not reported: inspiration is too shallow for this measurement to be meaningful.", "operator_action": "reacquire"},
+    "PRECON_ROTATION_EXCEEDS_LIMIT": {"scope": "measurement", "implies_status": "invalid", "layer": "precondition", "display_en": "Not reported: rotation exceeds the limit for this measurement.", "operator_action": "reacquire"},
+    "PRECON_RUN_ABSTAINED": {"scope": "measurement", "implies_status": "unavailable", "layer": "precondition", "display_en": "Not computed: the study was not admitted for measurement.", "operator_action": "none"},
+    "PRECON_SCALE_NOT_ABSOLUTE": {"scope": "measurement", "implies_status": "invalid", "layer": "precondition", "display_en": "Not reported in millimetres: the study has no pixel spacing.", "operator_action": "none"},
+    "PRECON_VIEW_NOT_PA": {"scope": "measurement", "implies_status": "invalid", "layer": "precondition", "display_en": "Not reported: the projection is not PA.", "operator_action": "reacquire"},
+    "PRECON_VIEW_UNDETERMINED": {"scope": "measurement", "implies_status": "invalid", "layer": "precondition", "display_en": "Not reported: the projection could not be determined from the study.", "operator_action": "accept"},
+
+    "MEASURE_DEGENERATE_GEOMETRY": {"scope": "measurement", "implies_status": "unavailable", "layer": "measurement", "display_en": "Not reported: the geometry is degenerate.", "operator_action": "none"},
+    "MEASURE_OUT_OF_PHYSIO_RANGE": {"scope": "measurement", "implies_status": "invalid", "layer": "measurement", "display_en": "Suppressed: the computed value falls outside the plausible range.", "operator_action": "accept"},
+
+    "REPORT_LM_UNAVAILABLE": {"scope": "run", "implies_status": null, "layer": "report", "display_en": "The report model was unavailable; the deterministic template was used.", "operator_action": "none"},
+    "REPORT_TEMPLATE_ONLY": {"scope": "run", "implies_status": null, "layer": "report", "display_en": "Report generated from the deterministic template.", "operator_action": "none"},
+    "REPORT_VALIDATOR_REJECTED": {"scope": "run", "implies_status": null, "layer": "report", "display_en": "Model output failed validation; the deterministic template was used.", "operator_action": "none"},
+
+    "STAGE_CRASHED": {"scope": "measurement", "implies_status": "error", "layer": "system", "display_en": "Not reported: a pipeline stage failed.", "operator_action": "retry"},
+    "STAGE_TIMEOUT": {"scope": "measurement", "implies_status": "error", "layer": "system", "display_en": "Not reported: a pipeline stage exceeded its time budget.", "operator_action": "retry"}
+  }
+}
