@@ -24,12 +24,13 @@ struct DemoSidebar: View {
                 }
             Divider()
             Text("Contours").font(.headline)
-            HStack {
-                ForEach(["Lung Right", "Lung Left", "Heart"], id: \.self) { name in
-                    Toggle(name.replacingOccurrences(of: "Lung ", with: ""), isOn: Binding(
-                        get: { layers.isSegmentationLayerActive(name) },
-                        set: { _ in layers.toggleSegmentationLayer(name) }
-                    )).toggleStyle(CheckboxToggleStyle()).disabled(layers.segmentationContours.isEmpty)
+            if layers.segmentationContours.isEmpty {
+                Text("No contours available").foregroundStyle(.secondary)
+            } else {
+                HStack {
+                    ForEach(["Lung Right", "Lung Left", "Heart"], id: \.self) { name in
+                        ContourSwitch(layers: layers, name: name)
+                    }
                 }
             }
             Divider()
@@ -50,5 +51,22 @@ struct DemoSidebar: View {
             DisclaimerView()
         }
         .padding(16).frame(width: 320).background(Color.dalxPanel)
+    }
+}
+
+private struct ContourSwitch: View {
+    @ObservedObject var layers: LayerManager
+    let name: String
+
+    var body: some View {
+        let active = layers.isSegmentationLayerActive(name)
+        Toggle(name.replacingOccurrences(of: "Lung ", with: ""), isOn: Binding(
+            get: { active },
+            set: { value in
+                if value != layers.isSegmentationLayerActive(name) {
+                    layers.toggleSegmentationLayer(name)
+                }
+            }
+        )).toggleStyle(CheckboxToggleStyle())
     }
 }

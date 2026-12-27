@@ -19,15 +19,14 @@ struct SegmentationOverlayView: View {
     let displaySize: CGSize
 
     var body: some View {
+        let activeLayers = viewModel.layerManager.activeSegmentationLayers
         ZStack {
             ForEach(
                 Array(viewModel.segmentationContours.keys),
                 id: \.self
             ) { key in
 
-                if viewModel.isSegmentationLayerActive(
-                    displayName(for: key)
-                ),
+                if activeLayers.contains(where: { $0.caseInsensitiveCompare(displayName(for: key)) == .orderedSame }),
                 let points = viewModel.segmentationContours[key] {
 
                     contourView(
